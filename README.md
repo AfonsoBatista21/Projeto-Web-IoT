@@ -16,11 +16,6 @@ Projeto desenvolvido no âmbito do 1.º trimestre do 1.º ano do **CTeSP em Prog
 - [Modelo de Preços](#-modelo-de-preços)
 - [Exemplo Comparativo](#-exemplo-comparativo)
 - [Tecnologias](#-tecnologias)
-- [Arquitetura](#-arquitetura)
-- [Instalação](#-instalação)
-- [Estrutura do Repositório](#-estrutura-do-repositório)
-- [Equipa](#-equipa)
-- [Licença](#-licença)
 
 ---
 
