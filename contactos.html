@@ -1,12 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
     <title>Contactos</title>
+    
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                
+                <div class="contact-card">
+                    <h1 class="h3 fw-bold mb-2">Fale connosco</h1>
+                    <p class="text-secondary mb-4">Envie a sua mensagem. Respondemos assim que possível.</p>
+
+                    <form>
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="nome" placeholder="O seu nome" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-mail</label>
+                            <input type="email" class="form-control" id="email" placeholder="nome@exemplo.com" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="mensagem" class="form-label">Mensagem</label>
+                            <textarea class="form-control" id="mensagem" rows="5" placeholder="Escreva a sua mensagem..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100 py-2 fw-medium">Enviar</button>
+                    </form>
+
+                    <div class="contact-footer mt-4 pt-4 border-top text-center text-secondary">
+                        <small>Ou envie e-mail para: <a href="mailto:contacto@exemplo.com" class="text-dark">contacto@exemplo.com</a></small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
 </body>
+
 </html>
