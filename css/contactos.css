@@ -1,0 +1,132 @@
+html {
+    min-height: 100%;
+    background-color: #101411;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #101411;
+    color: #f4f6f3;
+    font-family: inherit;
+}
+
+.contact-page {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 3rem 1.25rem;
+}
+
+.contact-card {
+    box-sizing: border-box;
+    width: min(100%, 560px);
+    padding: 2.5rem;
+    border: 1px solid #303832;
+    border-radius: 12px;
+    background: #151b16;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.contact-card h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    letter-spacing: -0.025em;
+}
+
+.contact-intro {
+    margin: 0 0 1.75rem;
+    color: #c1c9c2;
+    line-height: 1.6;
+}
+
+.form-field {
+    margin-bottom: 1.25rem;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: #c1c9c2;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.contact-card form input,
+.contact-card form textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #394535;
+    border-radius: 8px;
+    background: #101411;
+    color: #f4f6f3;
+    font: inherit;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.contact-card form input::placeholder,
+.contact-card form textarea::placeholder {
+    color: #879287;
+}
+
+.contact-card form input:focus,
+.contact-card form textarea:focus {
+    outline: none;
+    border-color: #a4d17c;
+    box-shadow: 0 0 0 3px rgba(164, 209, 124, 0.16);
+}
+
+.contact-card form textarea {
+    resize: vertical;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 0;
+    border-radius: 8px;
+    background: #a4d17c;
+    color: #101411;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.submit-button:hover {
+    transform: translateY(-1px);
+    background: #b5df8e;
+}
+
+.submit-button:focus-visible {
+    outline: 2px solid #f4f6f3;
+    outline-offset: 3px;
+}
+
+.contact-footer {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #303832;
+    color: #c1c9c2;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.contact-footer a {
+    color: #a4d17c;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.contact-footer a:hover {
+    color: #b5df8e;
+}
+
+@media (max-width: 480px) {
+    .contact-card {
+        padding: 1.5rem;
+    }
+}
