@@ -1,8 +1,8 @@
-# 🌱 EcoGym
+# 🌱 EcoSports
 
 > **Pagas só o que treinas.**
 
-O **EcoGym** é um sistema web para ginásios e centros desportivos que substitui a mensalidade fixa por **pagamento proporcional ao tempo real de utilização**. O cliente passa o cartão NFC à entrada e à saída, e o sistema calcula automaticamente o tempo de treino e o valor a pagar, ao minuto.
+O **EcoSports** é um sistema web para ginásios e centros desportivos que substitui a mensalidade fixa por **pagamento proporcional ao tempo real de utilização**. O cliente passa o cartão NFC à entrada e à saída, e o sistema calcula automaticamente o tempo de treino e o valor a pagar, ao minuto.
 
 Projeto desenvolvido no âmbito do 1.º trimestre do 1.º ano do **CTeSP em Programação Web, Dispositivos e Aplicações Móveis (PWDAM)**, na **Escola Superior de Tecnologia do Instituto Politécnico de Setúbal**, na unidade curricular de IoT, por o grupo **Mafarricos** (2026).
 
@@ -21,7 +21,7 @@ Projeto desenvolvido no âmbito do 1.º trimestre do 1.º ano do **CTeSP em Prog
 
 ## 🎯 Problema e Objetivo
 
-Muitas pessoas pagam uma mensalidade fixa e vão poucas vezes ao ginásio. O EcoGym propõe um modelo mais justo: **o cliente paga apenas o tempo que lá esteve**, sem mensalidades nem contratos longos para quem treina ocasionalmente.
+Muitas pessoas pagam uma mensalidade fixa e vão poucas vezes ao ginásio. O EcoSports propõe um modelo mais justo: **o cliente paga apenas o tempo que lá esteve**, sem mensalidades nem contratos longos para quem treina ocasionalmente.
 
 **Benefícios:**
 
