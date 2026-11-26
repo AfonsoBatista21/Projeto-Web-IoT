@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+startAppSession();
+appCsrfToken();
+?>
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>

@@ -51,6 +51,24 @@ body {
     color: #fff;
 }
 
+.site-nav-links form {
+    margin: 0;
+}
+
+.site-nav-links button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #c1c9c2;
+    font: inherit;
+    cursor: pointer;
+    transition: color 160ms ease;
+}
+
+.site-nav-links button:hover {
+    color: #fff;
+}
+
 header {
     border-bottom: 1px solid #303832;
     background: #090c0a;

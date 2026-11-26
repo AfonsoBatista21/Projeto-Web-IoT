@@ -1,19 +1,29 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/includes/auth.php';
+startAppSession();
+appCsrfToken();
 ?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/index.css">
     <title>Criar Conta - EcoGym</title>
 </head>
 <body>
+    <?php
+    $activePage = '';
+    include __DIR__ . '/header.php';
+    ?>
+
     <h1>Criar Conta</h1>
 
     <ul id="erros" style="color: red; display: none;"></ul>
     <p id="sucesso" style="color: green; display: none;"></p>
 
-    <form id="form-criar-conta" method="POST" action="api/criar-conta.php">
+    <form id="form-criar-conta" method="POST" action="api-projeto/Public/criarconta.php">
         <div>
             <label for="nome">Nome:</label><br>
             <input type="text" id="nome" name="nome" maxlength="100" required>
@@ -58,7 +68,7 @@ declare(strict_types=1);
             };
 
             try {
-                const response = await fetch('api/criar-conta.php', {
+                const response = await fetch('api-projeto/Public/criarconta.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

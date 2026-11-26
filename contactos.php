@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+startAppSession();
+appCsrfToken();
+?>
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -40,7 +45,7 @@
             </form>
 
             <div class="contact-footer">
-                <small>Ou envie e-mail para: <a href="mailto:2026135486@estudantes.ips.pt">2026135486@estudantes.ips.pt</a></small>
+                <small>Ou envie e-mail para: <a href="mailto:contactos@ecosports.pt">contactos@ecosports.pt</a></small>
             </div>
         </div>
     </main>

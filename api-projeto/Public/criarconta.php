@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '../config/database.php';
+require_once __DIR__ . '/../config/database.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -31,7 +31,7 @@ $email = trim((string) ($data['email'] ?? ''));
 $telemovel = trim((string) ($data['telemovel'] ?? ''));
 $password = (string) ($data['password'] ?? '');
 
-$idEstadoInicial = 1;
+$estadoInicial = 'ativo';
 $papelInicial = 'cliente';
 $erros = [];
 
@@ -80,11 +80,11 @@ try {
         exit;
     }
 
-    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+    $passwordHash = password_hash($password, PASSWORD_BCRYPT);
     $telemovelValor = ($telemovel === '') ? null : $telemovel;
 
-    $sql = 'INSERT INTO utilizadores (nome, email, password_hash, telemovel, papel, idestado)
-            VALUES (:nome, :email, :password_hash, :telemovel, :papel, :idestado)';
+    $sql = 'INSERT INTO utilizadores (nome, email, password_hash, telemovel, papel, estado)
+            VALUES (:nome, :email, :password_hash, :telemovel, :papel, :estado)';
     $stmtInsert = $pdo->prepare($sql);
     $stmtInsert->execute([
         'nome' => $nome,
@@ -92,7 +92,7 @@ try {
         'password_hash' => $passwordHash,
         'telemovel' => $telemovelValor,
         'papel' => $papelInicial,
-        'idestado' => $idEstadoInicial,
+        'estado' => $estadoInicial,
     ]);
 
     http_response_code(201);

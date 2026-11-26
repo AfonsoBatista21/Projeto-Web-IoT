@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 session_start();
 
-require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../config/database.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -35,8 +35,7 @@ try {
         throw new RuntimeException('Ligação à base de dados indisponível.');
     }
 
-    // Se tiveres tabela de estados, podes fazer LEFT JOIN para mostrar o nome do estado
-    $sql = 'SELECT id, nome, email, telemovel, papel, idestado
+    $sql = 'SELECT id, nome, email, telemovel, papel, estado
             FROM utilizadores
             WHERE id = :id
             LIMIT 1';
@@ -44,8 +43,9 @@ try {
     $stmt->execute(['id' => (int) $userId]);
     $utilizador = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if (!$utilizador) {
-        unset($_SESSION['user_id']);
+    if (!$utilizador || $utilizador['estado'] !== 'ativo') {
+        $_SESSION = [];
+        session_destroy();
         http_response_code(401);
         echo json_encode([
             'ok' => false,
@@ -63,7 +63,7 @@ try {
             'email' => $utilizador['email'],
             'telemovel' => $utilizador['telemovel'],
             'papel' => $utilizador['papel'],
-            'idestado' => (int) $utilizador['idestado'],
+            'estado' => $utilizador['estado'],
         ],
     ], JSON_UNESCAPED_UNICODE);
 } catch (Throwable $e) {
