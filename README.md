@@ -73,10 +73,10 @@ A tarifa é configurável pela administração.
 |---|---|---|
 | Utilização | 60 h / mês | 20 h / mês |
 | Mensalidade normal | 40 € | 40 € |
-| Proposta EcoGym | 60 € | 20 € |
+| Proposta EcoSports | 60 € | 20 € |
 | Resultado | +50 % (prefere mensalidade) | **50 % de poupança** |
 
-O EcoGym é ideal para quem treina de forma irregular.
+O EcoSports é ideal para quem treina de forma irregular.
 
 ---
 
