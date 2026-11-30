@@ -45,7 +45,7 @@ appCsrfToken();
             </form>
 
             <div class="contact-footer">
-                <small>Ou envie e-mail para: <a href="mailto:contactos@ecosports.pt">contactos@ecosports.pt</a></small>
+                <small>Ou envie e-mail para: <a href="mailto:contactos@ecosports.pt">ecosportslda@gmail.com</a></small>
             </div>
         </div>
     </main>

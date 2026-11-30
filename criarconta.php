@@ -10,6 +10,7 @@ appCsrfToken();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/criarconta.css">
     <title>Criar Conta - EcoGym</title>
 </head>
 <body>
@@ -18,34 +19,42 @@ appCsrfToken();
     include __DIR__ . '/header.php';
     ?>
 
-    <h1>Criar Conta</h1>
+    <main class="criar-conta-page">
+        <section class="criar-conta-card" aria-labelledby="criar-conta-title">
+            <p class="criar-conta-eyebrow">EcoSports</p>
+            <h1 id="criar-conta-title">Criar Conta</h1>
+            <p class="criar-conta-intro">Preenche os dados abaixo para começares a usar a plataforma.</p>
 
-    <ul id="erros" style="color: red; display: none;"></ul>
-    <p id="sucesso" style="color: green; display: none;"></p>
+            <ul id="erros" class="criar-conta-errors" role="alert" hidden></ul>
+            <p id="sucesso" class="criar-conta-success" role="status" hidden></p>
 
-    <form id="form-criar-conta" method="POST" action="api-projeto/Public/criarconta.php">
-        <div>
-            <label for="nome">Nome:</label><br>
-            <input type="text" id="nome" name="nome" maxlength="100" required>
-        </div>
-        <br>
-        <div>
-            <label for="email">Email:</label><br>
-            <input type="email" id="email" name="email" maxlength="150" required>
-        </div>
-        <br>
-        <div>
-            <label for="telemovel">Telemóvel (opcional):</label><br>
-            <input type="text" id="telemovel" name="telemovel" maxlength="20">
-        </div>
-        <br>
-        <div>
-            <label for="password">Password:</label><br>
-            <input type="password" id="password" name="password" minlength="8" required>
-        </div>
-        <br>
-        <button type="submit">Criar Conta</button>
-    </form>
+            <form id="form-criar-conta" method="POST" action="api-projeto/Public/criarconta.php">
+                <div class="form-field">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" maxlength="100" autocomplete="name" required>
+                </div>
+                <div class="form-field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" maxlength="150" autocomplete="email" required>
+                </div>
+                <div class="form-field">
+                    <label for="telemovel">Telemóvel <span>(opcional)</span></label>
+                    <input type="text" id="telemovel" name="telemovel" maxlength="20" autocomplete="tel">
+                </div>
+                <div class="form-field">
+                    <label for="password">Palavra-passe</label>
+                    <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" required>
+                    <small>Mínimo de 8 caracteres.</small>
+                </div>
+                <button class="submit-button" type="submit">Criar Conta</button>
+            </form>
+
+            <p class="criar-conta-footer">
+                Já tens conta?
+                <a href="login.php">Iniciar sessão</a>
+            </p>
+        </section>
+    </main>
 
     <script>
         const form = document.getElementById('form-criar-conta');
@@ -56,9 +65,9 @@ appCsrfToken();
             event.preventDefault();
 
             listaErros.innerHTML = '';
-            listaErros.style.display = 'none';
+            listaErros.hidden = true;
             msgSucesso.textContent = '';
-            msgSucesso.style.display = 'none';
+            msgSucesso.hidden = true;
 
             const payload = {
                 nome: form.nome.value.trim(),
@@ -81,7 +90,7 @@ appCsrfToken();
 
                 if (response.ok && data.ok) {
                     msgSucesso.textContent = data.mensagem || 'Conta criada com sucesso!';
-                    msgSucesso.style.display = 'block';
+                    msgSucesso.hidden = false;
                     form.reset();
                     return;
                 }
@@ -95,12 +104,12 @@ appCsrfToken();
                     li.textContent = erro;
                     listaErros.appendChild(li);
                 });
-                listaErros.style.display = 'block';
+                listaErros.hidden = false;
             } catch (_) {
                 const li = document.createElement('li');
                 li.textContent = 'Erro de rede ao comunicar com o servidor.';
                 listaErros.appendChild(li);
-                listaErros.style.display = 'block';
+                listaErros.hidden = false;
             }
         });
     </script>
