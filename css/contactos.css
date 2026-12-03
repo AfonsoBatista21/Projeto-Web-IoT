@@ -41,6 +41,25 @@ body {
     line-height: 1.6;
 }
 
+.contact-feedback {
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.contact-feedback-success {
+    border: 1px solid #5d8150;
+    background: rgba(164, 209, 124, 0.12);
+    color: #d8efc5;
+}
+
+.contact-feedback-error {
+    border: 1px solid #8e4545;
+    background: rgba(142, 69, 69, 0.15);
+    color: #ffd1d1;
+}
+
 .form-field {
     margin-bottom: 1.25rem;
 }
