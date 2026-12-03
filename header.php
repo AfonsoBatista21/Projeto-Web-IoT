@@ -20,6 +20,9 @@ $safeNavPrefix = htmlspecialchars($navPrefix, ENT_QUOTES, 'UTF-8');
                 <a href="<?= $safeNavPrefix ?>contactos.php"<?php if ($activePage === 'contactos'): ?> class="current" aria-current="page"<?php endif; ?>>Contactos</a>
             </li>
             <?php if ($isLoggedIn): ?>
+                <li>
+                    <a href="<?= $safeNavPrefix ?>dashboard.php"<?php if ($activePage === 'dashboard'): ?> class="current" aria-current="page"<?php endif; ?>>Dashboard</a>
+                </li>
                 <li><a href="<?= $safeNavPrefix ?>perfil.php">A minha conta</a></li>
                 <?php if ($_SESSION['papel'] === 'admin'): ?>
                     <li><a href="<?= $safeNavPrefix ?>admin/index.php">Backoffice</a></li>
