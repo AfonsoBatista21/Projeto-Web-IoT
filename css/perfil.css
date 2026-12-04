@@ -39,6 +39,17 @@
     letter-spacing: -0.02em;
 }
 
+.account-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.account-section-heading h2 {
+    margin: 0;
+}
+
 .account-details {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
@@ -58,6 +69,121 @@
     min-width: 0;
     margin: 0;
     overflow-wrap: anywhere;
+}
+
+.account-edit-button {
+    display: inline-grid;
+    width: 42px;
+    height: 42px;
+    margin-left: auto;
+    place-items: center;
+    border: 1px solid rgba(164, 209, 124, 0.3);
+    border-radius: 12px;
+    background: rgba(164, 209, 124, 0.1);
+    font-size: 1.2rem;
+    line-height: 1;
+    text-decoration: none;
+    transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.account-edit-button:hover {
+    transform: translateY(-2px);
+    border-color: #a4d17c;
+    background: rgba(164, 209, 124, 0.2);
+}
+
+.account-edit-button:focus-visible,
+.account-edit-cancel:focus-visible,
+.account-form-submit:focus-visible {
+    outline: 2px solid #a4d17c;
+    outline-offset: 3px;
+}
+
+.account-edit-cancel {
+    color: #a4d17c;
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+.account-edit-form {
+    padding: 1.25rem;
+    border: 1px solid #303832;
+    border-radius: 12px;
+    background: #151b16;
+}
+
+.account-edit-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 1.25rem;
+}
+
+.account-form-field label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: #c1c9c2;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.account-form-field small {
+    display: block;
+    margin-top: 0.4rem;
+    color: #879287;
+    font-size: 0.8rem;
+}
+
+.account-form-field input {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid #394535;
+    border-radius: 8px;
+    background: #101411;
+    color: #f4f6f3;
+    font: inherit;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.account-form-field input:focus {
+    outline: none;
+    border-color: #a4d17c;
+    box-shadow: 0 0 0 3px rgba(164, 209, 124, 0.16);
+}
+
+.account-form-submit {
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-radius: 8px;
+    background: #a4d17c;
+    color: #101411;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.account-form-submit:hover {
+    transform: translateY(-1px);
+    background: #b5df8e;
+}
+
+.account-form-message {
+    margin: 0 0 1rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #8e4545;
+    border-radius: 8px;
+    background: rgba(142, 69, 69, 0.15);
+    color: #ffd1d1;
+    line-height: 1.5;
+}
+
+.account-form-success {
+    border-color: #5d8150;
+    background: rgba(164, 209, 124, 0.12);
+    color: #d8efc5;
 }
 
 .account-card-list {
@@ -147,6 +273,10 @@
     .account-details {
         grid-template-columns: 1fr;
         gap: 0.25rem;
+    }
+
+    .account-edit-fields {
+        grid-template-columns: 1fr;
     }
 
     .account-details dd {

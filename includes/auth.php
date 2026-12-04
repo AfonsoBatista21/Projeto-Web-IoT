@@ -45,7 +45,7 @@ function requireAuthenticatedUser(string $loginPath = 'login.php', ?string $requ
 
     try {
         $stmt = appDatabaseConnection()->prepare(
-            'SELECT id, nome, email, telemovel, papel, estado
+            'SELECT id, nome, email, nif, telemovel, papel, estado
              FROM utilizadores
              WHERE id = :id
              LIMIT 1'
