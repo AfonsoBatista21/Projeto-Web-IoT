@@ -5,6 +5,80 @@ require_once __DIR__ . '/includes/auth.php';
 startAppSession();
 appCsrfToken();
 $utilizador = requireAuthenticatedUser();
+$modoEdicao = ($_GET['editar'] ?? '') === '1';
+$erroDados = '';
+$feedbackPerfil = $_SESSION['perfil_feedback'] ?? null;
+unset($_SESSION['perfil_feedback']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $modoEdicao = true;
+    $token = (string) ($_POST['csrf_token'] ?? '');
+
+    if (!isset($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $token)) {
+        http_response_code(403);
+        $erroDados = 'Pedido inválido. Atualiza a página e tenta novamente.';
+    } else {
+        $nome = trim((string) ($_POST['nome'] ?? ''));
+        $email = trim((string) ($_POST['email'] ?? ''));
+        $telemovel = trim((string) ($_POST['telemovel'] ?? ''));
+
+        $utilizador['nome'] = $nome;
+        $utilizador['email'] = $email;
+        $utilizador['telemovel'] = $telemovel;
+
+        if (mb_strlen($nome) < 2 || mb_strlen($nome) > 100) {
+            http_response_code(422);
+            $erroDados = 'O nome deve ter entre 2 e 100 caracteres.';
+        } elseif (
+            !filter_var($email, FILTER_VALIDATE_EMAIL)
+            || strlen($email) > 150
+        ) {
+            http_response_code(422);
+            $erroDados = 'Introduz um email válido com até 150 caracteres.';
+        } elseif ($telemovel !== '' && !preg_match('/^[0-9+\s()-]{7,20}$/', $telemovel)) {
+            http_response_code(422);
+            $erroDados = 'Introduz um número de telemóvel válido.';
+        } else {
+            try {
+                $pdo = appDatabaseConnection();
+                $stmtCheck = $pdo->prepare(
+                    'SELECT id FROM utilizadores WHERE email = :email AND id <> :id LIMIT 1'
+                );
+                $stmtCheck->execute([
+                    'email' => $email,
+                    'id' => (int) $utilizador['id'],
+                ]);
+
+                if ($stmtCheck->fetch()) {
+                    http_response_code(409);
+                    $erroDados = 'Este email já está associado a outra conta.';
+                } else {
+                    $stmtUpdate = $pdo->prepare(
+                        'UPDATE utilizadores
+                         SET nome = :nome, email = :email, telemovel = :telemovel
+                         WHERE id = :id'
+                    );
+                    $stmtUpdate->execute([
+                        'nome' => $nome,
+                        'email' => $email,
+                        'telemovel' => $telemovel === '' ? null : $telemovel,
+                        'id' => (int) $utilizador['id'],
+                    ]);
+
+                    $_SESSION['nome'] = $nome;
+                    $_SESSION['perfil_feedback'] = 'Os teus dados foram atualizados.';
+                    header('Location: perfil.php');
+                    exit;
+                }
+            } catch (PDOException $exception) {
+                error_log('Falha ao atualizar os dados do utilizador: ' . $exception->getMessage());
+                http_response_code(503);
+                $erroDados = 'Não foi possível guardar os dados agora. Tenta novamente mais tarde.';
+            }
+        }
+    }
+}
+
 $cartoes = [];
 $sessoes = [];
 $pagamentos = [];
@@ -56,7 +130,7 @@ $activePage = '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/perfil.css?v=3">
     <title>A Minha Conta | EcoSports</title>
 </head>
 <body>
@@ -70,19 +144,56 @@ $activePage = '';
         </div>
 
         <section class="account-section" aria-labelledby="account-details-title">
-            <h2 id="account-details-title">Os meus dados</h2>
-            <dl class="account-details">
-                <dt><strong>Nome:</strong></dt>
-                <dd><?= htmlspecialchars($utilizador['nome'], ENT_QUOTES, 'UTF-8') ?></dd>
-                <dt><strong>Email:</strong></dt>
-                <dd><?= htmlspecialchars($utilizador['email'], ENT_QUOTES, 'UTF-8') ?></dd>
-                <dt><strong>Telemóvel:</strong></dt>
-                <dd><?= htmlspecialchars($utilizador['telemovel'] ?? 'Não definido', ENT_QUOTES, 'UTF-8') ?></dd>
-                <dt><strong>Papel:</strong></dt>
-                <dd><?= htmlspecialchars($utilizador['papel'], ENT_QUOTES, 'UTF-8') ?></dd>
-                <dt><strong>Estado da conta:</strong></dt>
-                <dd><?= htmlspecialchars($utilizador['estado'], ENT_QUOTES, 'UTF-8') ?></dd>
-            </dl>
+            <div class="account-section-heading">
+                <h2 id="account-details-title">Os meus dados</h2>
+                <?php if ($modoEdicao): ?>
+                    <a class="account-edit-cancel" href="perfil.php">Cancelar</a>
+                <?php else: ?>
+                    <a class="account-edit-button" href="perfil.php?editar=1" aria-label="Editar os meus dados" title="Editar os meus dados">✏️</a>
+                <?php endif; ?>
+            </div>
+
+            <?php if ($feedbackPerfil): ?>
+                <p class="account-form-message account-form-success" role="status"><?= htmlspecialchars($feedbackPerfil, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+
+            <?php if ($erroDados !== ''): ?>
+                <p class="account-form-message" role="alert"><?= htmlspecialchars($erroDados, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+
+            <?php if ($modoEdicao): ?>
+                <form class="account-edit-form" method="POST" action="perfil.php?editar=1">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(appCsrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="account-edit-fields">
+                        <div class="account-form-field">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" maxlength="100" autocomplete="name" value="<?= htmlspecialchars((string) $utilizador['nome'], ENT_QUOTES, 'UTF-8') ?>" required>
+                        </div>
+                        <div class="account-form-field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" maxlength="150" autocomplete="email" value="<?= htmlspecialchars((string) $utilizador['email'], ENT_QUOTES, 'UTF-8') ?>" required>
+                        </div>
+                        <div class="account-form-field">
+                            <label for="telemovel">Telemóvel <span>(opcional)</span></label>
+                            <input type="tel" id="telemovel" name="telemovel" maxlength="20" autocomplete="tel" value="<?= htmlspecialchars((string) ($utilizador['telemovel'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                        </div>
+                    </div>
+                    <button class="account-form-submit" type="submit">Guardar alterações</button>
+                </form>
+            <?php else: ?>
+                <dl class="account-details">
+                    <dt><strong>Nome:</strong></dt>
+                    <dd><?= htmlspecialchars($utilizador['nome'], ENT_QUOTES, 'UTF-8') ?></dd>
+                    <dt><strong>Email:</strong></dt>
+                    <dd><?= htmlspecialchars($utilizador['email'], ENT_QUOTES, 'UTF-8') ?></dd>
+                    <dt><strong>Telemóvel:</strong></dt>
+                    <dd><?= htmlspecialchars($utilizador['telemovel'] ?? 'Não definido', ENT_QUOTES, 'UTF-8') ?></dd>
+                    <dt><strong>Papel:</strong></dt>
+                    <dd><?= htmlspecialchars($utilizador['papel'], ENT_QUOTES, 'UTF-8') ?></dd>
+                    <dt><strong>Estado da conta:</strong></dt>
+                    <dd><?= htmlspecialchars($utilizador['estado'], ENT_QUOTES, 'UTF-8') ?></dd>
+                </dl>
+            <?php endif; ?>
         </section>
 
         <?php if ($erroDashboard): ?>

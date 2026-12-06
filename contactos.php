@@ -35,13 +35,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $assunto = mb_encode_mimeheader('Nova mensagem do formulário EcoSports', 'UTF-8');
             $corpo = "Nome: {$nome}\r\nEmail: {$email}\r\n\r\nMensagem:\r\n{$mensagem}";
             $cabecalhos = implode("\r\n", [
-                'From: EcoSports <ecosportslda@gmail.com>',
+                'From: EcoSports <ecosportsofficial1@gmail.com>',
                 'Reply-To: ' . $email,
                 'MIME-Version: 1.0',
                 'Content-Type: text/plain; charset=UTF-8',
             ]);
 
-            if (mail('ecosportslda@gmail.com', $assunto, $corpo, $cabecalhos)) {
+            if (mail('ecosportsofficial1@gmail.com', $assunto, $corpo, $cabecalhos)) {
                 $_SESSION['contact_feedback'] = [
                     'type' => 'success',
                     'message' => 'Mensagem enviada. Obrigado por entrares em contacto!',
@@ -112,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </form>
 
             <div class="contact-footer">
-                <small>Ou envie e-mail para: <a href="mailto:ecosportslda@gmail.com">ecosportslda@gmail.com</a></small>
+                <small>Ou envie e-mail para: <a href="mailto:ecosportsofficial1@gmail.com">ecosportsofficial1@gmail.com</a></small>
             </div>
         </div>
     </main>
