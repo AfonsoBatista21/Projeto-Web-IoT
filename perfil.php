@@ -20,12 +20,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $nome = trim((string) ($_POST['nome'] ?? ''));
         $email = trim((string) ($_POST['email'] ?? ''));
-        $nif = trim((string) ($_POST['nif'] ?? ''));
         $telemovel = trim((string) ($_POST['telemovel'] ?? ''));
 
         $utilizador['nome'] = $nome;
         $utilizador['email'] = $email;
-        $utilizador['nif'] = $nif;
         $utilizador['telemovel'] = $telemovel;
 
         if (mb_strlen($nome) < 2 || mb_strlen($nome) > 100) {
@@ -37,9 +35,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ) {
             http_response_code(422);
             $erroDados = 'Introduz um email válido com até 150 caracteres.';
-        } elseif ($nif !== '' && !preg_match('/^\d{9}$/', $nif)) {
-            http_response_code(422);
-            $erroDados = 'O NIF deve ter exatamente 9 dígitos.';
         } elseif ($telemovel !== '' && !preg_match('/^[0-9+\s()-]{7,20}$/', $telemovel)) {
             http_response_code(422);
             $erroDados = 'Introduz um número de telemóvel válido.';
@@ -60,13 +55,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     $stmtUpdate = $pdo->prepare(
                         'UPDATE utilizadores
-                         SET nome = :nome, email = :email, nif = :nif, telemovel = :telemovel
+                         SET nome = :nome, email = :email, telemovel = :telemovel
                          WHERE id = :id'
                     );
                     $stmtUpdate->execute([
                         'nome' => $nome,
                         'email' => $email,
-                        'nif' => $nif,
                         'telemovel' => $telemovel === '' ? null : $telemovel,
                         'id' => (int) $utilizador['id'],
                     ]);
@@ -180,11 +174,6 @@ $activePage = '';
                             <input type="email" id="email" name="email" maxlength="150" autocomplete="email" value="<?= htmlspecialchars((string) $utilizador['email'], ENT_QUOTES, 'UTF-8') ?>" required>
                         </div>
                         <div class="account-form-field">
-                            <label for="nif">NIF <span>(opcional)</span></label>
-                            <input type="text" id="nif" name="nif" maxlength="9" pattern="[0-9]{9}" inputmode="numeric" autocomplete="off" value="<?= htmlspecialchars((string) ($utilizador['nif'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-                            <small>Introduz os 9 dígitos do NIF.</small>
-                        </div>
-                        <div class="account-form-field">
                             <label for="telemovel">Telemóvel <span>(opcional)</span></label>
                             <input type="tel" id="telemovel" name="telemovel" maxlength="20" autocomplete="tel" value="<?= htmlspecialchars((string) ($utilizador['telemovel'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                         </div>
@@ -197,8 +186,6 @@ $activePage = '';
                     <dd><?= htmlspecialchars($utilizador['nome'], ENT_QUOTES, 'UTF-8') ?></dd>
                     <dt><strong>Email:</strong></dt>
                     <dd><?= htmlspecialchars($utilizador['email'], ENT_QUOTES, 'UTF-8') ?></dd>
-                    <dt><strong>NIF:</strong></dt>
-                    <dd><?= htmlspecialchars(trim((string) ($utilizador['nif'] ?? '')) !== '' ? (string) $utilizador['nif'] : 'Não definido', ENT_QUOTES, 'UTF-8') ?></dd>
                     <dt><strong>Telemóvel:</strong></dt>
                     <dd><?= htmlspecialchars($utilizador['telemovel'] ?? 'Não definido', ENT_QUOTES, 'UTF-8') ?></dd>
                     <dt><strong>Papel:</strong></dt>
