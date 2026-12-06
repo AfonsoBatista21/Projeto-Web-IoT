@@ -50,12 +50,3 @@ A base de dados incluída configura uma tarifa de **0,60 € por bloco de 15 min
 | Base de Dados | MySQL/MariaDB |
 | Comunicação IoT presente no código | ESP32, RFID e MQTT |
 
-## ⚠️ Limitações atuais
-
-- A página de administração apresenta apenas um resumo; não permite gerir contas, cartões, leitores, tarifas ou pagamentos.
-- Não existe gestão de saldo, carregamento de cartões ou cobrança real.
-- O registo de cartões e sessões não é feito através da interface web.
-- O fluxo de contacto só envia email se o servidor tiver SMTP configurado.
-- A integração com ESP32/MQTT e o fluxo completo de utilização ainda precisam de configuração e validação no ambiente de execução.
-
----
