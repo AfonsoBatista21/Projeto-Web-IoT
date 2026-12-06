@@ -2,7 +2,9 @@
 
 > **Pagas só o que treinas.**
 
-O **EcoSports** é um sistema web para ginásios e centros desportivos que substitui a mensalidade fixa por **pagamento proporcional ao tempo real de utilização**. O cliente passa o cartão NFC à entrada e à saída, e o sistema calcula automaticamente o tempo de treino e o valor a pagar, ao minuto.
+O **EcoSports** é um projeto académico para gestão de utilização de espaços desportivos. A versão atual inclui uma aplicação web com registo, autenticação, perfil de cliente e dashboards ligados a uma base de dados MySQL/MariaDB.
+
+O pagamento proporcional ao tempo de utilização é o objetivo do projeto, mas o registo NFC, a cobrança e a integração completa com o hardware ainda não estão validados de ponta a ponta.
 
 Projeto desenvolvido no âmbito do 1.º trimestre do 1.º ano do **CTeSP em Programação Web, Dispositivos e Aplicações Móveis (PWDAM)**, na **Escola Superior de Tecnologia do Instituto Politécnico de Setúbal**, na unidade curricular de IoT, por o grupo **Mafarricos** (2026).
 
@@ -10,73 +12,32 @@ Projeto desenvolvido no âmbito do 1.º trimestre do 1.º ano do **CTeSP em Prog
 
 ## 📌 Índice
 
-- [Problema e Objetivo](#-problema-e-objetivo)
-- [Como Funciona](#-como-funciona)
-- [Funcionalidades](#-funcionalidades)
-- [Modelo de Preços](#-modelo-de-preços)
-- [Exemplo Comparativo](#-exemplo-comparativo)
+- [Objetivo](#-objetivo)
+- [Funcionalidades disponíveis](#-funcionalidades-disponíveis)
+- [Tarifa configurada](#-tarifa-configurada)
 - [Tecnologias](#-tecnologias)
+- [Limitações atuais](#-limitações-atuais)
 
 ---
 
-## 🎯 Problema e Objetivo
+## 🎯 Objetivo
 
-Muitas pessoas pagam uma mensalidade fixa e vão poucas vezes ao ginásio. O EcoSports propõe um modelo mais justo: **o cliente paga apenas o tempo que lá esteve**, sem mensalidades nem contratos longos para quem treina ocasionalmente.
+O projeto explora um modelo em que o custo de utilização de um espaço desportivo depende do tempo utilizado, como alternativa a uma mensalidade fixa. Esta é a finalidade proposta; não significa que a cobrança automática esteja disponível na versão atual.
 
-**Benefícios:**
+## ✨ Funcionalidades disponíveis
 
-- **Justiça financeira:** pagamento estritamente proporcional ao tempo real de utilização.
-- **Acesso automático:** entradas e saídas rápidas, sem burocracia.
-- **Sustentabilidade:** eficiência energética e incentivo a um estilo de vida eco-responsável.
+- Registo de conta de cliente e início/fim de sessão.
+- Consulta e edição do nome, email e telemóvel no perfil.
+- Dashboard de cliente com contagem de cartões ativos, sessões abertas/concluídas e pagamentos registados como pagos.
+- Consulta, no perfil, de cartões, sessões e pagamentos guardados na base de dados.
+- Página de administração protegida por papel, com contagens de utilizadores, cartões, sessões abertas e pagamentos pendentes.
+- Formulário de contacto com validação; o envio de email depende de configuração SMTP no ambiente.
 
----
+Os dashboards mostram dados que já existam na base de dados. O ficheiro SQL inclui a estrutura e uma tarifa, mas não inclui contas, cartões, sessões ou pagamentos de demonstração.
 
-## ⚙️ Como Funciona
+## 💶 Tarifa configurada
 
-1. **Entrada:** o cliente passa o cartão NFC no leitor e a sessão é iniciada.
-2. **Treino:** o sistema contabiliza o tempo em que o cliente está nas instalações.
-3. **Saída:** o cliente passa o cartão novamente e a sessão é terminada.
-4. **Pagamento:** o valor é calculado automaticamente e descontado do saldo associado ao cartão.
-
----
-
-## ✨ Funcionalidades
-
-- Cartão pessoal **NFC** com saldo associado a cada cliente
-- Registo automático de entrada e saída
-- Cálculo automático do tempo de treino e do preço, por minuto
-- Carregamento e consulta de saldo
-- Histórico de sessões e consumos
-- Painel web para o cliente (saldo, sessões, gastos)
-- Painel de administração (clientes, tarifas, ocupação em tempo real)
-- Integração com sensores IoT
-
-> ⚠️ Atualizar esta lista conforme as funcionalidades forem sendo implementadas.
-
----
-
-## 💶 Modelo de Preços
-
-Tarifa base de exemplo: **0,60 € por cada 15 minutos** (≈ 0,04 €/minuto), cobrada ao minuto de utilização real.
-
-```
-preço = minutos_de_treino × (tarifa_por_15min / 15)
-```
-
-A tarifa é configurável pela administração.
-
----
-
-## 📊 Exemplo Comparativo
-
-| | Cliente A (utilizador diário) | Cliente B (utilizador ocasional) |
-|---|---|---|
-| Utilização | 60 h / mês | 20 h / mês |
-| Mensalidade normal | 40 € | 40 € |
-| Proposta EcoSports | 60 € | 20 € |
-| Resultado | +50 % (prefere mensalidade) | **50 % de poupança** |
-
-O EcoSports é ideal para quem treina de forma irregular.
+A base de dados incluída configura uma tarifa de **0,60 € por bloco de 15 minutos**. O código do backend calcula o custo arredondando a utilização para blocos; por isso, não é uma cobrança proporcional ao minuto. O fecho de sessão cria um pagamento pendente. Não existe processamento nem confirmação automática de pagamentos.
 
 ---
 
@@ -84,9 +45,17 @@ O EcoSports é ideal para quem treina de forma irregular.
 
 | Camada | Tecnologia |
 |---|---|
-| Front-End | _a preencher (ex.: HTML, CSS, JavaScript)_ |
-| Back-End | _a preencher (ex.: Node.js / PHP)_ |
-| Base de Dados | _a preencher (ex.: MySQL / PostgreSQL)_ |
-| IoT / Sensores | NFC (leitor de cartões) _+ restante hardware a preencher_ |
+| Front-End | HTML, CSS e JavaScript |
+| Back-End web | PHP e PDO |
+| Base de Dados | MySQL/MariaDB |
+| Comunicação IoT presente no código | ESP32, RFID e MQTT |
+
+## ⚠️ Limitações atuais
+
+- A página de administração apresenta apenas um resumo; não permite gerir contas, cartões, leitores, tarifas ou pagamentos.
+- Não existe gestão de saldo, carregamento de cartões ou cobrança real.
+- O registo de cartões e sessões não é feito através da interface web.
+- O fluxo de contacto só envia email se o servidor tiver SMTP configurado.
+- A integração com ESP32/MQTT e o fluxo completo de utilização ainda precisam de configuração e validação no ambiente de execução.
 
 ---
