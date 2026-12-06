@@ -57,7 +57,7 @@ Muitas pessoas pagam uma mensalidade fixa e vão poucas vezes ao ginásio. O Eco
 
 ## 💶 Modelo de Preços
 
-Tarifa base de exemplo: **0,25 € por cada 15 minutos** (≈ 0,0167 €/minuto), cobrada ao minuto de utilização real.
+Tarifa base de exemplo: **0,60 € por cada 15 minutos** (≈ 0,04 €/minuto), cobrada ao minuto de utilização real.
 
 ```
 preço = minutos_de_treino × (tarifa_por_15min / 15)
