@@ -1,10 +1,11 @@
 <?php
+
 class Database {
     private $host = "127.0.0.1";
     private $port = "3306";
     private $db_name = "ecogym";
-    private $username = "ecogym_app";
-    private $password = "Eco_2026";
+    private $username = "root";
+    private $password = "";
 
     public $conn;
 
