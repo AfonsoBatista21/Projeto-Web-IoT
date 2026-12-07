@@ -1,5 +1,12 @@
 <?php
+declare(strict_types=1);
+
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/vendor/autoload.php';
+
+use PHPMailer\PHPMailer\Exception as MailException;
+use PHPMailer\PHPMailer\PHPMailer;
+
 startAppSession();
 appCsrfToken();
 
@@ -32,27 +39,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($mensagem === '' || mb_strlen($mensagem) > 5000) {
             $erroFormulario = 'A mensagem é obrigatória e deve ter até 5000 caracteres.';
         } else {
-            $assunto = mb_encode_mimeheader('Nova mensagem do formulário EcoSports', 'UTF-8');
             $corpo = "Nome: {$nome}\r\nEmail: {$email}\r\n\r\nMensagem:\r\n{$mensagem}";
-            $cabecalhos = implode("\r\n", [
-                'From: EcoSports <ecosportsofficial1@gmail.com>',
-                'Reply-To: ' . $email,
-                'MIME-Version: 1.0',
-                'Content-Type: text/plain; charset=UTF-8',
-            ]);
 
-            if (mail('ecosportsofficial1@gmail.com', $assunto, $corpo, $cabecalhos)) {
+            try {
+                $mail = new PHPMailer(true);
+                $mail->isSMTP();
+                $mail->Host = 'smtp.gmail.com';
+                $mail->SMTPAuth = true;
+                $mail->Username = 'ecosportsofficial1@gmail.com';
+                $mail->Password = 'nvvdbschugdpfsxb';
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+                $mail->Port = 465;
+                $mail->CharSet = 'UTF-8';
+
+                $mail->setFrom(
+                    'ecosportsofficial1@gmail.com',
+                    'EcoSports'
+                );
+                $mail->addAddress('ecosportsofficial1@gmail.com');
+                $mail->addReplyTo($email, $nome);
+                $mail->Subject = 'Nova mensagem do formulário EcoSports';
+                $mail->Body = $corpo;
+
+                $mail->send();
+
                 $_SESSION['contact_feedback'] = [
                     'type' => 'success',
                     'message' => 'Mensagem enviada. Obrigado por entrares em contacto!',
                 ];
                 header('Location: contactos.php');
                 exit;
+            } catch (MailException $exception) {
+                error_log('Falha ao enviar mensagem de contacto: ' . $exception->getMessage());
+                http_response_code(503);
+                $erroFormulario = 'Não foi possível enviar a mensagem agora. Tenta novamente mais tarde.';
             }
-
-            error_log('Falha ao enviar mensagem de contacto através do mail().');
-            http_response_code(503);
-            $erroFormulario = 'Não foi possível enviar a mensagem agora. Tenta novamente mais tarde.';
         }
     }
 }
